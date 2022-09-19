@@ -94,10 +94,9 @@ Since the goal of this project is to build a reputation system a decision was ma
 ### Architectural Consideration
 As discussed in the last section, one of the major goals of this project is to build RM in such a fashion that it is independent of the specifics of base layer block-chains. Our goal is to use the trust and immutability characteristics of the base layer as a service that can be provided to higher layered services such as RM. The use of a physical abstraction layer (PAL) , which in this case is responsible for interacting with base layer technical specifics, is a well known software engineering practice to solve this problem. The creation of a PAL to interact with the block-chain and provide these services to RM will be one of our first technical challenges. This means that the next major hurdle will be the development of the capacity to read block information from the bitcoin test network using Python 3 and the Bit library.
 
-### Proof of Concept Code
+### Proof of Concept Code (BTC Testnet)
 
 btc-t-balance.py
-
 ```python
 #faucet used: https://coinfaucet.eu/en/btc-testnet/
 
@@ -128,4 +127,279 @@ print("wallet 2 balance: " + my_key2.get_balance('btc'))
 print("balnce of real btc in usd: " + my_key2.balance_as('usd'))
 
 print("============================================")
+```
+
+w1-w2-transaction.py
+```python
+#faucet used: https://coinfaucet.eu/en/btc-testnet/
+
+from bit import PrivateKeyTestnet
+
+embd_msg_flg = False
+
+my_key = PrivateKeyTestnet('cMdhiGjjbpk9fYm1scMWK7zj9N1feuM1CA6ofcUU5QeUvrZu6fKG')
+print("=============== WALLET INFO ================")
+print("Wallet 1 Version: " + my_key.version)
+print("Wallet 1 wif: " + my_key.to_wif())
+print("Wallet 1 Address: " + my_key.address)
+
+print("    ")
+
+print("wallet 1 balance: " + my_key.get_balance('btc'))
+print("balance of real btc in usd: " + my_key.balance_as('usd'))
+
+print("    ")
+
+tx_amnt = input("Please choose the ammount of testnet btc to send to wallet 2 (in usd): ")
+tx_amnt = int(tx_amnt)
+print("    ")
+msg = input("Would you like to embed a message into the blockchain? (y/n): ")
+if msg == 'y':
+    embd_msg = input("Please type the message you would like to embed: ")
+    embd_msg_flg = True
+else:
+    print ("Skipping embedded message")
+
+print("    ")
+
+print("============ TRANSACTION =============")
+if embd_msg_flg is True: 
+    tx_hash = my_key.send([('n15D7cyxEY5gp738g3DpzYPbHF6ZFsGxRG', tx_amnt, 'usd')],message=embd_msg)
+    print("message added to transaction: " + embd_msg)
+else:
+    tx_hash = my_key.send([('n15D7cyxEY5gp738g3DpzYPbHF6ZFsGxRG', tx_amnt, 'usd')])
+    print("message not added")
+print("transaction hash: " + tx_hash)
+print("======================================")
+
+```
+
+w2-w1-transaction.py
+```python
+#faucet used: https://coinfaucet.eu/en/btc-testnet/
+
+from bit import PrivateKeyTestnet
+
+embd_msg_flg = False
+
+my_key2 = PrivateKeyTestnet('cVCW7J3VxsEj2mU9UtThhfkAZDmCtnHdrNgTQQakG5Yrwk4NqdXm')
+print("=============== WALLET INFO ================")
+print("Wallet 2 Version: " + my_key2.version)
+print("Wallet 2 wif: " + my_key2.to_wif())
+print("Wallet 2 Address: " + my_key2.address)
+
+print("    ")
+
+print("wallet 2 balance: " + my_key2.get_balance('btc'))
+print("balance of real btc in usd: " + my_key2.balance_as('usd'))
+
+print("    ")
+
+tx_amnt = input("Please choose the ammount of testnet btc to send to wallet 1 (in usd): ")
+tx_amnt = int(tx_amnt)
+print("    ")
+msg = input("Would you like to embed a message into the blockchain? (y/n): ")
+if msg == 'y':
+    embd_msg = input("Please type the message you would like to embed: ")
+    embd_msg_flg = True
+else:
+    print ("Skipping embedded message")
+
+print("    ")
+print("============ TRANSACTION =============")
+if embd_msg_flg is True:
+    tx_hash = my_key2.send([('muTp6WcLLmqG888rxKN6ZAe9mZzVPvwhbp', tx_amnt, 'usd')],message=embd_msg)
+    print("message added to transaction: " + embd_msg)
+else:
+    tx_hash = my_key2.send([('muTp6WcLLmqG888rxKN6ZAe9mZzVPvwhbp', tx_amnt, 'usd')])
+print("transaction hash: " + tx_hash)
+print("======================================")
+```
+
+### Proof of Concept Code (ETH-ROPSTEN Testnet)
+
+eth-t-balance.py
+```python
+from web3 import Web3, HTTPProvider
+import json
+from hexbytes import HexBytes
+
+w3 = Web3(Web3.HTTPProvider("https://ropsten.infura.io/v3/ba5d0638fa51460186b0516f58bb11da"))
+print("    ")
+print("=============== Network Status ================")
+print("connected to ROPSTEN test network: " + str(w3.isConnected()))
+print("    ")
+
+print("=============== WALLET INFO ===================")
+wallet1 = w3.eth.account.privateKeyToAccount('0xd8084de439024c75308cbbfe74e6258854f05dbee5377c911aff51524e67b098')
+print("wallet1: _address: " + wallet1._address)
+print("wallet1: _pirvate_key: " + wallet1._private_key.hex())
+
+#wallet2 = w3.eth.account.create('Let\'s build a snowman the composition book and we can make him our best friend,')
+wallet2 = w3.eth.account.privateKeyToAccount('0x03451a230c78e69276fa6f16f394a9477eb2abbb23d1ab45a91b73263e803f54')
+print("wallet2: _address: " + wallet2._address)
+print("wallet2: _pirvate_key: " + wallet2._private_key.hex())
+
+print("    ")
+print("=============== BALANCE =======================")
+print("wallet1 balance (ROPSTEN-ETH): " + str(w3.fromWei(w3.eth.get_balance(wallet1._address), 'ether')))
+print("wallet2 balance (ROPSTEN-ETH): " + str(w3.fromWei(w3.eth.get_balance(wallet2._address), 'ether')))
+```
+
+w1-w2-eth-transaction.py
+```python
+from web3 import Web3, HTTPProvider
+import json
+from hexbytes import HexBytes
+
+
+embd_msg_flg = False
+
+wallet2_address = '0x50aE98D2f642b398544e6EC7E6199062901a6657'
+
+w3 = Web3(Web3.HTTPProvider("https://ropsten.infura.io/v3/ba5d0638fa51460186b0516f58bb11da"))
+print("    ")
+print("=============== Network Status ================")
+print("connected to ROPSTEN test network: " + str(w3.isConnected()))
+print("    ")
+
+print("=============== WALLET INFO ===================")
+wallet1 = w3.eth.account.privateKeyToAccount('0xd8084de439024c75308cbbfe74e6258854f05dbee5377c911aff51524e67b098')
+print("wallet1: address: " + wallet1._address)
+print("wallet1: pirvate_key: " + wallet1._private_key.hex())
+
+print("    ")
+print("=============== BALANCE =======================")
+print("wallet1 balance (ROPSTEN-ETH): " + str(w3.fromWei(w3.eth.get_balance(wallet1._address), 'ether')))
+
+print("    ")
+tx_amnt = input("Please choose the ammount of ROPSTEN-ETH to send to wallet 2: ")
+tx_amnt = float(tx_amnt)
+msg = input("Would you like to embed a message into the blockchain? (y/n): ")
+if msg == 'y':
+    embd_msg = input("Please type the message you would like to embed: ")
+    embd_msg_flg = True
+    embd_msg_org = embd_msg
+    embd_msg = embd_msg.encode('utf-8')
+    embd_msg = embd_msg.hex()
+    print("Embeding the following data into the ROPSTEN-ETH blockchain:  " + embd_msg_org)
+else:
+    print ("Skipping embedded message")
+
+print("    ")
+nonce = w3.eth.getTransactionCount(wallet1._address)
+
+if embd_msg_flg is True:
+    #new tx here
+    #embd_msg_hex = hex(int(embd_msg))
+    #embd_msg_hex = bytes.tohex(embd_msg)
+    #build tx
+    tx = {
+        'nonce': nonce,
+        'to': wallet2_address,
+        'value': w3.toWei(str(tx_amnt), 'ether'),
+        'gas': 2000000,
+        'gasPrice': w3.toWei('50', 'gwei'),
+        'data': embd_msg
+    }
+    #sign tx
+    signed_tx = w3.eth.account.sign_transaction(tx, wallet1._private_key)
+    #send tx
+    tx_hash = w3.eth.sendRawTransaction(signed_tx.rawTransaction)
+    #get tx hash
+    print("transaction hash: " + w3.toHex(tx_hash))
+else:
+    #build tx
+    tx = {
+        'nonce': nonce,
+        'to': wallet2_address,
+        'value': w3.toWei(str(tx_amnt), 'ether'),
+        'gas': 2000000,
+        'gasPrice': w3.toWei('50', 'gwei')
+    }
+    #sign tx
+    signed_tx = w3.eth.account.sign_transaction(tx, wallet1._private_key)
+    #send tx
+    tx_hash = w3.eth.sendRawTransaction(signed_tx.rawTransaction)
+    #get tx hash
+    print(w3.toHex(tx_hash))
+```
+
+w2-w1-eth-transaction.py
+```python
+from web3 import Web3, HTTPProvider
+import json
+from hexbytes import HexBytes
+
+
+embd_msg_flg = False
+
+wallet1_address = '0x877B641EC30618e820AcA6Ce3bf54BEd1cC42823'
+
+w3 = Web3(Web3.HTTPProvider("https://ropsten.infura.io/v3/ba5d0638fa51460186b0516f58bb11da"))
+print("    ")
+print("=============== Network Status ================")
+print("connected to ROPSTEN test network: " + str(w3.isConnected()))
+print("    ")
+
+print("=============== WALLET INFO ===================")
+wallet2 = w3.eth.account.privateKeyToAccount('0x03451a230c78e69276fa6f16f394a9477eb2abbb23d1ab45a91b73263e803f54')
+print("wallet2: address: " + wallet2._address)
+print("wallet2: pirvate_key: " + wallet2._private_key.hex())
+
+print("    ")
+print("=============== BALANCE =======================")
+print("wallet1 balance (ROPSTEN-ETH): " + str(w3.fromWei(w3.eth.get_balance(wallet2._address), 'ether')))
+
+print("    ")
+tx_amnt = input("Please choose the ammount of ROPSTEN-ETH to send to wallet 2: ")
+tx_amnt = float(tx_amnt)
+msg = input("Would you like to embed a message into the blockchain? (y/n): ")
+if msg == 'y':
+    embd_msg = input("Please type the message you would like to embed: ")
+    embd_msg_flg = True
+    embd_msg_org = embd_msg
+    embd_msg = embd_msg.encode('utf-8')
+    embd_msg = embd_msg.hex()
+    print("Embeding the following data into the ROPSTEN-ETH blockchain:  " + embd_msg_org)
+else:
+    print ("Skipping embedded message")
+
+print("    ")
+nonce = w3.eth.getTransactionCount(wallet2._address)
+
+if embd_msg_flg is True:
+    #new tx here
+    #embd_msg_hex = hex(int(embd_msg))
+    #embd_msg_hex = bytes.tohex(embd_msg)
+    #build tx
+    tx = {
+        'nonce': nonce,
+        'to': wallet1_address,
+        'value': w3.toWei(str(tx_amnt), 'ether'),
+        'gas': 2000000,
+        'gasPrice': w3.toWei('50', 'gwei'),
+        'data': embd_msg
+    }
+    #sign tx
+    signed_tx = w3.eth.account.sign_transaction(tx, wallet2._private_key)
+    #send tx
+    tx_hash = w3.eth.sendRawTransaction(signed_tx.rawTransaction)
+    #get tx hash
+    print("transaction hash: " + w3.toHex(tx_hash))
+else:
+    #build tx
+    tx = {
+        'nonce': nonce,
+        'to': wallet1_address,
+        'value': w3.toWei(str(tx_amnt), 'ether'),
+        'gas': 2000000,
+        'gasPrice': w3.toWei('50', 'gwei')
+    }
+    #sign tx
+    signed_tx = w3.eth.account.sign_transaction(tx, wallet2._private_key)
+    #send tx
+    tx_hash = w3.eth.sendRawTransaction(signed_tx.rawTransaction)
+    #get tx hash
+    print(w3.toHex(tx_hash))
 ```
