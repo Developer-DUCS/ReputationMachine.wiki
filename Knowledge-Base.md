@@ -139,6 +139,11 @@ As discussed in the last section, one of the major goals of this project is to b
 
 btc-t-balance.py
 ```python
+#
+# WARNING: The publishing of private keys is a bad security practice.
+# This is throw away demonstration code and thus we have published 
+# private keys that contain no value and will not be re-used.
+#
 #faucet used: https://coinfaucet.eu/en/btc-testnet/
 
 from bit import PrivateKeyTestnet
@@ -172,6 +177,11 @@ print("============================================")
 
 w1-w2-transaction.py
 ```python
+#
+# WARNING: The publishing of private keys is a bad security practice.
+# This is throw away demonstration code and thus we have published 
+# private keys that contain no value and will not be re-used.
+#
 #faucet used: https://coinfaucet.eu/en/btc-testnet/
 
 from bit import PrivateKeyTestnet
@@ -217,6 +227,11 @@ print("======================================")
 
 w2-w1-transaction.py
 ```python
+#
+# WARNING: The publishing of private keys is a bad security practice.
+# This is throw away demonstration code and thus we have published 
+# private keys that contain no value and will not be re-used.
+#
 #faucet used: https://coinfaucet.eu/en/btc-testnet/
 
 from bit import PrivateKeyTestnet
@@ -261,6 +276,11 @@ print("======================================")
 
 eth-t-balance.py
 ```python
+#
+# WARNING: The publishing of private keys is a bad security practice.
+# This is throw away demonstration code and thus we have published 
+# private keys that contain no value and will not be re-used.
+#
 from web3 import Web3, HTTPProvider
 import json
 from hexbytes import HexBytes
@@ -288,6 +308,11 @@ print("wallet2 balance (ROPSTEN-ETH): " + str(w3.fromWei(w3.eth.get_balance(wall
 
 w1-w2-eth-transaction.py
 ```python
+#
+# WARNING: The publishing of private keys is a bad security practice.
+# This is throw away demonstration code and thus we have published 
+# private keys that contain no value and will not be re-used.
+#
 from web3 import Web3, HTTPProvider
 import json
 from hexbytes import HexBytes
@@ -363,6 +388,11 @@ else:
 
 w2-w1-eth-transaction.py
 ```python
+#
+# WARNING: The publishing of private keys is a bad security practice.
+# This is throw away demonstration code and thus we have published 
+# private keys that contain no value and will not be re-used.
+#
 from web3 import Web3, HTTPProvider
 import json
 from hexbytes import HexBytes
