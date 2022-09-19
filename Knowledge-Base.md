@@ -2,6 +2,7 @@
 A collection of our research into reputation systems and blockchain technologies.
 
 ## Table of Contents
+[Glossary](#glossary)
 [Technical Analysis](#technical-analysis)
 
 ## Glossary
