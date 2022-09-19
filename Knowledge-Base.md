@@ -87,7 +87,7 @@ Bit is a simple library. It presented no major hurdles to the development of our
 Web3 is a popular library for doing the same basic functions as Bit but on the Ethereum network. This library is more complicated and appears to be more fully featured as well. To use the library it required the establishment of API services to interact with the Ethereum network. This was completed for free through a website known as infura.io. However, once setup it becomes relatively easy to work with and interchange in-between test networks such as ROPSTEN and RINKEBY. Ethereum provides a great deal of choice when it comes to the world of test-networks and our original attempts to use the RINKEBY network revealed some substantial differences from the main-net. An easy switch to ROPSTEN provided us with a test-network that had substantially lower transaction fees at the cost of more exposure to denial of service attacks. The only major hurdles which were encountered in using Web3 was the previously discussed issue of transaction cost on one of their test networks and some issues surrounding encoding of string data in hexadecimal format. Once debugged I found this library to be easy to use and a good potential choice.
 
 ### Underlying Technologies
-Using these two libraries, our experience implementing a simple proof of concept wallets has left us with some valuable insight into the underlying technologies of Bitcoin and Ethereum. A simple cost-benefit analysis was accomplished via the use of pro’s and cons but the weighting of each pro and con seemed unequal. The largest takeaway from this work was two fold. Firstly, Bitcoin is simple for a block-chain. It’s intended purpose is digital currency and its scalability trade-offs have produced a network which lacks much of the complexity found in Etherum. One example of this complexity is the use of a second token, gas, required to execute smart contracts. The other consideration is that Ethereum is potentially less stable. Ethereum has just completed a major transition of their core consensus protocol from proof of work to proof of stake. With that change comes an unavoidable amount of risk that we need to consider. While it looks like it has successfully been migrated to proof of stake this week, the possibility of issues persists using an interesting and innovative consensus mechanism which has never been tested at scale. The second stability concern is that fast average confirmation time. Fast confirmation times mean lots of fork events that are resolved by longest chain races in the network. The end result is that its more likely that a transaction is submitted to the network and forked straight off of it and a proportionally greater deal of effort is required to ensure things hashed into the chain remain for the first few confirmations.
+Using these two libraries, our experience implementing a simple proof of concept wallets has left us with some valuable insight into the underlying technologies of Bitcoin and Ethereum. A simple cost-benefit analysis was accomplished via the use of pro’s and cons but the weighting of each pro and con seemed unequal. The largest takeaway from this work was two fold. Firstly, Bitcoin is simple for a block-chain. It’s intended purpose is digital currency and its scalability trade-offs have produced a network which lacks much of the complexity found in Ethereum. One example of this complexity is the use of a second token, gas, required to execute smart contracts. The other consideration is that Ethereum is potentially less stable. Ethereum has just completed a major transition of their core consensus protocol from proof of work to proof of stake. With that change comes an unavoidable amount of risk that we need to consider. While it looks like it has successfully been migrated to proof of stake this week, the possibility of issues persists using an interesting and innovative consensus mechanism which has never been tested at scale. The second stability concern is that fast average confirmation time. Fast confirmation times mean lots of fork events that are resolved by longest chain races in the network. The end result is that its more likely that a transaction is submitted to the network and forked straight off of it and a proportionally greater deal of effort is required to ensure things hashed into the chain remain for the first few confirmations.
 
 Since the goal of this project is to build a reputation system a decision was made to pursue the use of the Bitcoin test net and the Bit library to build upon. However, one of the goals of this project is to build a system which can, via a little effort be generalized enough to be implemented on top of any base layer blockchain or second layer scaling solution such as Lightning Network.
 
@@ -235,7 +235,6 @@ wallet1 = w3.eth.account.privateKeyToAccount('0xd8084de439024c75308cbbfe74e62588
 print("wallet1: _address: " + wallet1._address)
 print("wallet1: _pirvate_key: " + wallet1._private_key.hex())
 
-#wallet2 = w3.eth.account.create('Let\'s build a snowman the composition book and we can make him our best friend,')
 wallet2 = w3.eth.account.privateKeyToAccount('0x03451a230c78e69276fa6f16f394a9477eb2abbb23d1ab45a91b73263e803f54')
 print("wallet2: _address: " + wallet2._address)
 print("wallet2: _pirvate_key: " + wallet2._private_key.hex())
@@ -290,10 +289,6 @@ print("    ")
 nonce = w3.eth.getTransactionCount(wallet1._address)
 
 if embd_msg_flg is True:
-    #new tx here
-    #embd_msg_hex = hex(int(embd_msg))
-    #embd_msg_hex = bytes.tohex(embd_msg)
-    #build tx
     tx = {
         'nonce': nonce,
         'to': wallet2_address,
@@ -369,10 +364,6 @@ print("    ")
 nonce = w3.eth.getTransactionCount(wallet2._address)
 
 if embd_msg_flg is True:
-    #new tx here
-    #embd_msg_hex = hex(int(embd_msg))
-    #embd_msg_hex = bytes.tohex(embd_msg)
-    #build tx
     tx = {
         'nonce': nonce,
         'to': wallet1_address,
