@@ -4,6 +4,48 @@ A collection of our research into reputation systems and blockchain technologies
 ## Table of Contents
 [Technical Analysis](#technical-analysis)
 
+## Glossary
+### General Terms
+*Reputation- Information used to make a value judgement about an object or person.
+*Karma- The reputation(s) for a user.
+*Reputation System- A reputation system is a set of one or more interacting reputation
+models. Created in order to build trust through reputation.
+*Reputation framework- The execution environment for the reputation system.
+*Value Judgements- a value judgement is a takeaway from a reputation statement or a
+collection of reputation statements.
+*(Reputable) Entities- People or things capable of accruing reputation. Can be either a source or a target of reputational claims. Must always have a unique identifier and is often a database key from an external database.
+*Reputation Statements (Claims)- A source implicitly or explicitly makes a claim about a
+target.
+
+**Implicit- Actions taken in relation to an entity.
+**Explicit- Asserted claims regarding an entity.
+**Source- The entity that has made a reputation claim(statement). Sources can comprise
+of a variety of sources (users, other reputation models, logs, filters, page scrapers, third-party feeds, recommendation engines, and other reputation roll-ups).
+***User (Source)- A user represents a single person’s interaction with a reputation
+system. Formal entities, have reputations for which they are the source of or in which they are the target.
+***Aggregate Source- Reputation systems are about collecting and aggregating multiple reputation statements. The reputation statements that hold these collected claims are known as roll-ups and use the special identifier of the aggregate source.
+![image](https://user-images.githubusercontent.com/60157369/190937434-1fff78fd-8d1f-48f3-9ccf-8e173695d133.png)
+***Target- Any entity that is the target of reputation claims. Can be any reputable
+entity such as users, products, locations, companies, even IP addresses. Even other reputation statements can be reputable entities if reputation claims are made about them.
+****User (Target)- when a user is the reputable entity of a claim, it is known as karma.
+***Claim- The value that the source assigned to the target in the reputation
+statement.
+****(Claim) Type- Is the claim a quantitative or qualitative claim and how should it
+be interpreted and the process used to interpret and present this data.
+****Quantitative (Claim)- Numeric or quantitative scores are what most
+people think of as reputation. Ex. Letter grades, stars, percentages.
+****Qualitative (Claim)- Any reputation information that can’t be readily
+parsed by software. Ex. Text reviews, videos, photos.	
+Raw score- the score is stored in raw form—as the source created it. Keeping the original value over the normalized value to maintain precision of score.
+****Normalized score- Quantitative scores should be converted to a normalized score to make them easier to compare to each other. Makes it easier to determine the support of your reputation.
+
+**Reputation Model- A reputation model describes all of the reputation statement, events, and processes for a particular context. Usually, a model focuses on a single type of reputable entity.
+**Reputation Context- Relevant category for a specific reputation. Someone might be a good mechanic but give terrible stock trading advice.
+**Reputation message- information supplied to a reputation process for some sort of computation action. Ex. averaging of stars.
+**Reputation process- Using the reputation message, these processes normalize, transform, store, and decide how to route new messages, or, most often, calculate a value.
+**Stored Reputation Value- simply, the value that is stored and increased/decreased when a successful reputation statement is made.
+
+
 ## Technical Analysis
 * Language
 * Libraries
