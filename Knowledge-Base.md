@@ -93,3 +93,37 @@ Since the goal of this project is to build a reputation system a decision was ma
 
 ### Architectural Consideration
 As discussed in the last section, one of the major goals of this project is to build RM in such a fashion that it is independent of the specifics of base layer block-chains. Our goal is to use the trust and immutability characteristics of the base layer as a service that can be provided to higher layered services such as RM. The use of a physical abstraction layer (PAL) , which in this case is responsible for interacting with base layer technical specifics, is a well known software engineering practice to solve this problem. The creation of a PAL to interact with the block-chain and provide these services to RM will be one of our first technical challenges. This means that the next major hurdle will be the development of the capacity to read block information from the bitcoin test network using Python 3 and the Bit library.
+
+### btc-t-balance.py
+
+```
+#faucet used: https://coinfaucet.eu/en/btc-testnet/
+
+from bit import PrivateKeyTestnet
+
+print("=============== WALLET INFO ================")
+
+my_key = PrivateKeyTestnet('cMdhiGjjbpk9fYm1scMWK7zj9N1feuM1CA6ofcUU5QeUvrZu6fKG')
+print("Wallet 1 Version: " + my_key.version)
+print("Wallet 1 wif: " + my_key.to_wif())
+print("Wallet 1 Address: " + my_key.address)
+
+print("   ")
+
+my_key2 = PrivateKeyTestnet('cVCW7J3VxsEj2mU9UtThhfkAZDmCtnHdrNgTQQakG5Yrwk4NqdXm')
+print("Wallet 2 Version: " + my_key2.version)
+print("Wallet 2 wif: " + my_key2.to_wif())
+print("Wallet 2 Address: " + my_key2.address)
+
+print ("    ")
+print("================ BALANCES ==================")
+print("wallet 1 balance: " + my_key.get_balance('btc'))
+print("balnce of real btc in usd: " + my_key.balance_as('usd'))
+
+print ("    ")
+
+print("wallet 2 balance: " + my_key2.get_balance('btc'))
+print("balnce of real btc in usd: " + my_key2.balance_as('usd'))
+
+print("============================================")
+```
