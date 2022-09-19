@@ -94,7 +94,7 @@ Since the goal of this project is to build a reputation system a decision was ma
 ### Architectural Consideration
 As discussed in the last section, one of the major goals of this project is to build RM in such a fashion that it is independent of the specifics of base layer block-chains. Our goal is to use the trust and immutability characteristics of the base layer as a service that can be provided to higher layered services such as RM. The use of a physical abstraction layer (PAL) , which in this case is responsible for interacting with base layer technical specifics, is a well known software engineering practice to solve this problem. The creation of a PAL to interact with the block-chain and provide these services to RM will be one of our first technical challenges. This means that the next major hurdle will be the development of the capacity to read block information from the bitcoin test network using Python 3 and the Bit library.
 
-### Proof of Concept Code (BTC Testnet)
+### Proof of Concept Code (BTC)
 
 btc-t-balance.py
 ```python
@@ -216,7 +216,7 @@ print("transaction hash: " + tx_hash)
 print("======================================")
 ```
 
-### Proof of Concept Code (ETH-ROPSTEN Testnet)
+### Proof of Concept Code (ETH)
 
 eth-t-balance.py
 ```python
