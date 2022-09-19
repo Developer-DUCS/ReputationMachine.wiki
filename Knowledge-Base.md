@@ -31,16 +31,16 @@ system. Formal entities, have reputations for which they are the source of or in
     * Target- Any entity that is the target of reputation claims. Can be any reputable
 entity such as users, products, locations, companies, even IP addresses. Even other reputation statements can be reputable entities if reputation claims are made about them.
             * User (Target)- when a user is the reputable entity of a claim, it is known as karma.
-        * Claim- The value that the source assigned to the target in the reputation
+    * Claim- The value that the source assigned to the target in the reputation
 statement.
-            * (Claim) Type- Is the claim a quantitative or qualitative claim and how should it
+        * (Claim) Type- Is the claim a quantitative or qualitative claim and how should it
 be interpreted and the process used to interpret and present this data.
-            * Quantitative (Claim)- Numeric or quantitative scores are what most
+        * Quantitative (Claim)- Numeric or quantitative scores are what most
 people think of as reputation. Ex. Letter grades, stars, percentages.
-            * Qualitative (Claim)- Any reputation information that can’t be readily
+        * Qualitative (Claim)- Any reputation information that can’t be readily
 parsed by software. Ex. Text reviews, videos, photos.	
 Raw score- the score is stored in raw form—as the source created it. Keeping the original value over the normalized value to maintain precision of score.
-            * Normalized score- Quantitative scores should be converted to a normalized score to make them easier to compare to each other. Makes it easier to determine the support of your reputation.
+        * Normalized score- Quantitative scores should be converted to a normalized score to make them easier to compare to each other. Makes it easier to determine the support of your reputation.
 * Reputation Model- A reputation model describes all of the reputation statement, events, and processes for a particular context. Usually, a model focuses on a single type of reputable entity.
 * Reputation Context- Relevant category for a specific reputation. Someone might be a good mechanic but give terrible stock trading advice.
 * Reputation message- information supplied to a reputation process for some sort of computation action. Ex. averaging of stars.
