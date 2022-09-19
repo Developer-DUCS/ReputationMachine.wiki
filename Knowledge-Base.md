@@ -26,8 +26,9 @@ of a variety of sources (users, other reputation models, logs, filters, page scr
 system. Formal entities, have reputations for which they are the source of or in which they are the target.
         * Aggregate Source- Reputation systems are about collecting and aggregating multiple reputation statements. The reputation statements that hold these collected claims are known as roll-ups and use the special identifier of the aggregate source.
 
-![image](https://user-images.githubusercontent.com/60157369/190937434-1fff78fd-8d1f-48f3-9ccf-8e173695d133.png)
-        * Target- Any entity that is the target of reputation claims. Can be any reputable
+            ![image](https://user-images.githubusercontent.com/60157369/190937434-1fff78fd-8d1f-48f3-9ccf-8e173695d133.png)
+
+    * Target- Any entity that is the target of reputation claims. Can be any reputable
 entity such as users, products, locations, companies, even IP addresses. Even other reputation statements can be reputable entities if reputation claims are made about them.
             * User (Target)- when a user is the reputable entity of a claim, it is known as karma.
         * Claim- The value that the source assigned to the target in the reputation
