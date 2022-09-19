@@ -6,44 +6,67 @@ A collection of our research into reputation systems and blockchain technologies
 
 ## Glossary
 ### General Terms
-*Reputation- Information used to make a value judgement about an object or person.
-*Karma- The reputation(s) for a user.
-*Reputation System- A reputation system is a set of one or more interacting reputation
+* Reputation- Information used to make a value judgement about an object or person.
+* Karma- The reputation(s) for a user.
+* Reputation System- A reputation system is a set of one or more interacting reputation
 models. Created in order to build trust through reputation.
-*Reputation framework- The execution environment for the reputation system.
-*Value Judgements- a value judgement is a takeaway from a reputation statement or a
+* Reputation framework- The execution environment for the reputation system.
+* Value Judgements- a value judgement is a takeaway from a reputation statement or a
 collection of reputation statements.
-*(Reputable) Entities- People or things capable of accruing reputation. Can be either a source or a target of reputational claims. Must always have a unique identifier and is often a database key from an external database.
-*Reputation Statements (Claims)- A source implicitly or explicitly makes a claim about a
+* (Reputable) Entities- People or things capable of accruing reputation. Can be either a source or a target of reputational claims. Must always have a unique identifier and is often a database key from an external database.
+* Reputation Statements (Claims)- A source implicitly or explicitly makes a claim about a
 target.
 
-**Implicit- Actions taken in relation to an entity.
-**Explicit- Asserted claims regarding an entity.
-**Source- The entity that has made a reputation claim(statement). Sources can comprise
+    * Implicit- Actions taken in relation to an entity.
+    * Explicit- Asserted claims regarding an entity.
+    * Source- The entity that has made a reputation claim(statement). Sources can comprise
 of a variety of sources (users, other reputation models, logs, filters, page scrapers, third-party feeds, recommendation engines, and other reputation roll-ups).
-***User (Source)- A user represents a single person’s interaction with a reputation
+        * User (Source)- A user represents a single person’s interaction with a reputation
 system. Formal entities, have reputations for which they are the source of or in which they are the target.
-***Aggregate Source- Reputation systems are about collecting and aggregating multiple reputation statements. The reputation statements that hold these collected claims are known as roll-ups and use the special identifier of the aggregate source.
+        * Aggregate Source- Reputation systems are about collecting and aggregating multiple reputation statements. The reputation statements that hold these collected claims are known as roll-ups and use the special identifier of the aggregate source.
 ![image](https://user-images.githubusercontent.com/60157369/190937434-1fff78fd-8d1f-48f3-9ccf-8e173695d133.png)
-***Target- Any entity that is the target of reputation claims. Can be any reputable
+        * Target- Any entity that is the target of reputation claims. Can be any reputable
 entity such as users, products, locations, companies, even IP addresses. Even other reputation statements can be reputable entities if reputation claims are made about them.
-****User (Target)- when a user is the reputable entity of a claim, it is known as karma.
-***Claim- The value that the source assigned to the target in the reputation
+            * User (Target)- when a user is the reputable entity of a claim, it is known as karma.
+        * Claim- The value that the source assigned to the target in the reputation
 statement.
-****(Claim) Type- Is the claim a quantitative or qualitative claim and how should it
+            * (Claim) Type- Is the claim a quantitative or qualitative claim and how should it
 be interpreted and the process used to interpret and present this data.
-****Quantitative (Claim)- Numeric or quantitative scores are what most
+            * Quantitative (Claim)- Numeric or quantitative scores are what most
 people think of as reputation. Ex. Letter grades, stars, percentages.
-****Qualitative (Claim)- Any reputation information that can’t be readily
+            * Qualitative (Claim)- Any reputation information that can’t be readily
 parsed by software. Ex. Text reviews, videos, photos.	
 Raw score- the score is stored in raw form—as the source created it. Keeping the original value over the normalized value to maintain precision of score.
-****Normalized score- Quantitative scores should be converted to a normalized score to make them easier to compare to each other. Makes it easier to determine the support of your reputation.
+            * Normalized score- Quantitative scores should be converted to a normalized score to make them easier to compare to each other. Makes it easier to determine the support of your reputation.
+* Reputation Model- A reputation model describes all of the reputation statement, events, and processes for a particular context. Usually, a model focuses on a single type of reputable entity.
+* Reputation Context- Relevant category for a specific reputation. Someone might be a good mechanic but give terrible stock trading advice.
+* Reputation message- information supplied to a reputation process for some sort of computation action. Ex. averaging of stars.
+* Reputation process- Using the reputation message, these processes normalize, transform, store, and decide how to route new messages, or, most often, calculate a value.
+* Stored Reputation Value- simply, the value that is stored and increased/decreased when a successful reputation statement is made.
+* Roll-up- any aggregated reputation score that incorporates multiple inputs over time or from multiple processes. Ex. simple average and simple accumulator.
+* Local Reputation- Reputation generated solely through local interactions. Ex. someone
+who is known to not take care of personal hygiene, a good neighborhood food joint that gives discounts to regular customers.
+* Global Reputation- When strangers who do not have access to local reputation contexts
+and need to make decisions regarding a reputable entity. Reputation aggregated in broader contexts. Ex. credit score.
+* Positive Reputations- Represent the relative value of an entity or user (relevance,
+popularity, even quality).
+* Negative Reputations- Identify undesirable content and users for further action.
+* Cost Reduction- Used primarily to police entities with negative reputations, is an
+automated process usually to preserve the value of a reputation system.
+* Virtuous Circle-
 
-**Reputation Model- A reputation model describes all of the reputation statement, events, and processes for a particular context. Usually, a model focuses on a single type of reputable entity.
-**Reputation Context- Relevant category for a specific reputation. Someone might be a good mechanic but give terrible stock trading advice.
-**Reputation message- information supplied to a reputation process for some sort of computation action. Ex. averaging of stars.
-**Reputation process- Using the reputation message, these processes normalize, transform, store, and decide how to route new messages, or, most often, calculate a value.
-**Stored Reputation Value- simply, the value that is stored and increased/decreased when a successful reputation statement is made.
+![image](https://user-images.githubusercontent.com/60157369/190938778-ef29f1e0-cd72-47e5-a689-2577a84d1f7a.png)
+
+### An Economic Approach
+* Sharing Economy- An economic system in which assets or services are shared between private individuals (peer-to-peer). Typically involves some type of online platform that connects buyers and sellers.
+* Reputation Banks- Stylistically, the concept of building reputation through one system and carrying it to another system. Allows for maintenance of reputation capital across a variety of services.
+* Reputation Capital- The quantitative measure of some entity’s reputational value in some context, such as a community or a marketplace.
+
+### Reputation Systems: Modern Challenges
+* Scale- how to manage—and present—an overwhelming inflow of user contributions.
+* Quality- How to distinguish good from bad.
+* Engagement- How to reward contributors in a way that keeps them coming back.
+* Moderation- How to stamp out the worst stuff quickly and efficiently
 
 
 ## Technical Analysis
