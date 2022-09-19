@@ -2,7 +2,7 @@
 A collection of our research into reputation systems and blockchain technologies.
 
 ## Table of Contents
-[Technical Analysis](Knowledge Base)
+[Technical Analysis](#technical-analysis)
 
 ## Technical Analysis
 * Language
