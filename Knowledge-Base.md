@@ -285,7 +285,7 @@ from web3 import Web3, HTTPProvider
 import json
 from hexbytes import HexBytes
 
-w3 = Web3(Web3.HTTPProvider("https://ropsten.infura.io/v3/ba5d0638fa51460186b0516f58bb11da"))
+w3 = Web3(Web3.HTTPProvider("YOUR-API-HERE"))
 print("    ")
 print("=============== Network Status ================")
 print("connected to ROPSTEN test network: " + str(w3.isConnected()))
@@ -322,7 +322,7 @@ embd_msg_flg = False
 
 wallet2_address = '0x50aE98D2f642b398544e6EC7E6199062901a6657'
 
-w3 = Web3(Web3.HTTPProvider("https://ropsten.infura.io/v3/ba5d0638fa51460186b0516f58bb11da"))
+w3 = Web3(Web3.HTTPProvider("YOUR-API-HERE"))
 print("    ")
 print("=============== Network Status ================")
 print("connected to ROPSTEN test network: " + str(w3.isConnected()))
@@ -402,7 +402,7 @@ embd_msg_flg = False
 
 wallet1_address = '0x877B641EC30618e820AcA6Ce3bf54BEd1cC42823'
 
-w3 = Web3(Web3.HTTPProvider("https://ropsten.infura.io/v3/ba5d0638fa51460186b0516f58bb11da"))
+w3 = Web3(Web3.HTTPProvider("YOUR-API-HERE"))
 print("    ")
 print("=============== Network Status ================")
 print("connected to ROPSTEN test network: " + str(w3.isConnected()))
