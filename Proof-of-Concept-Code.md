@@ -3,7 +3,7 @@ A collection of our research into reputation systems and blockchain technologies
 ## Table of Contents
 1. [Write to Blockchain BTC](#proof-of-concept-code-btc)
 2. [Write to Blockchain ETH](#proof-of-concept-code-eth)
-3. [ECDSA, EC Cryptography and Base58/64 Encoding POC](#ecdsa-eliptic-curve-cryptography-and-base58-encoding)
+3. [ECDSA, EC Cryptography and Base58/64 Encoding](#ecdsa-eliptic-curve-cryptography-and-base58-encoding)
 
 ### Proof of Concept Code BTC
 
