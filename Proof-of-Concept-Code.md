@@ -4,6 +4,7 @@ A collection of our research into reputation systems and blockchain technologies
 1. [Write to Blockchain BTC](#proof-of-concept-code-btc)
 2. [Write to Blockchain ETH](#proof-of-concept-code-eth)
 3. [ECDSA, EC Cryptography and Base58/64 Encoding](#ecdsa-eliptic-curve-cryptography-and-base58-encoding)
+4. [Flask Web Server](#flask-web-server)
 
 ### Proof of Concept Code BTC
 
@@ -425,4 +426,89 @@ print("base64_signature: " + str(b64_signature))
 decode = base64.b64decode(b64_signature)
 print("base64_signature decoded: " + str(decode))
 
+```
+
+### Flask Web Server
+
+Flask Server (app.py)
+
+```python
+from flask import Flask
+from flask import request
+import requests
+
+#run this with "flask run -p 8080"
+#access ar localhost:8080
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    page = '''
+    <h2>Send a test to the other instance:</h2>
+    <a href="http://localhost:8888/forward_to?port=8080&msg=TESTING123">http://localhost:8888/forward_to?port=8080&msg=TESTING123</a>
+    <br>
+    <h2>View this page's text file:</h2>
+    <a href="http://localhost:8888/read">Click here</a>
+    '''
+    return page
+
+@app.route("/forward_to")
+def forward():
+    portNum = request.args.get('port')
+    msg = request.args.get('msg')
+    requests.get(f'http://localhost:{portNum}/write?msg={msg}')
+    return f'<p>Sent request to localhost:{portNum}/write?msg={msg}</p>'
+
+@app.route("/write")
+def write():
+    with open("test.txt",'a') as fo:
+        fo.write("\n" + request.args.get('msg'))
+    return
+
+@app.route("/read")
+def read():
+    with open("test.txt",'r') as fo:
+        return fo.read()
+```
+
+Flask Client (app.py)
+```python
+from flask import Flask
+from flask import request
+import requests
+
+#run this with "flask run -p 8080"
+#access ar localhost:8080
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    page = '''
+    <h2>Send a test to the other instance:</h2>
+    <a href="http://localhost:8080/forward_to?port=8888&msg=TESTING123">http://localhost:8080/forward_to?port=8888&msg=TESTING123</a>
+    <br>
+    <h2>View this page's text file:</h2>
+    <a href="http://localhost:8080/read">Click here</a>
+    '''
+    return page
+
+@app.route("/forward_to")
+def forward():
+    portNum = request.args.get('port')
+    msg = request.args.get('msg')
+    requests.get(f'http://localhost:{portNum}/write?msg={msg}')
+    return f'<p>Sent request to localhost:{portNum}/write?msg={msg}</p>'
+
+@app.route("/write")
+def write():
+    with open("test.txt",'a') as fo:
+        fo.write("\n" + request.args.get('msg'))
+    return
+
+@app.route("/read")
+def read():
+    with open("test.txt",'r') as fo:
+        return fo.read()
 ```
