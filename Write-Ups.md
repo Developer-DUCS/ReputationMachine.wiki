@@ -49,7 +49,7 @@ symbolic link to the new directory location.
     ubuntu     64060  0.0  0.0   6420  1696 pts/6    S+   20:16   0:00 grep --color=auto bitcoind
     ubuntu@ip-172-31-17-83:~$ 
 ```
-   Here we can see that pid 64019 is the process for the bitcoin test network and pid 64043 is
+    Note: Here we can see that pid 64019 is the process for the bitcoin test network and pid 64043 is
     the process for the bitcoin testnet fullnode. Both will need to be shutdown.
 
 3. Shutdown the full node service first with the following command:
