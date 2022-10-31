@@ -42,13 +42,13 @@ symbolic link to the new directory location.
 2. ps -aux | grep bitcoind
 
     output:
-
+```
     ubuntu@ip-172-31-17-83:\~$ ps -aux | grep bitcoind
     ubuntu     64019 86.1 59.2 3534068 2329224 ?     Ssl  20:15   1:01 bitcoind --testnet -daemon
     ubuntu     64043  0.2  1.1 955972 46596 ?        Ssl  20:16   0:00 bitcoind -regtest -daemon=1
     ubuntu     64060  0.0  0.0   6420  1696 pts/6    S+   20:16   0:00 grep --color=auto bitcoind
     ubuntu@ip-172-31-17-83:~$ 
-
+```
     Here we can see that pid 64019 is the process for the bitcoin test network and pid 64043 is
     the process for the bitcoin testnet fullnode. Both will need to be shutdown.
 
@@ -57,18 +57,19 @@ symbolic link to the new directory location.
     bitcoin-cli -regtest stop
 
     output:
-
+```
     ubuntu@ip-172-31-17-83:~$ bitcoin-cli -regtest stop
     Bitcoin Core stopping
-
+```
 4. Shutdown the testnet network daemon next with the command:
 
     bitcoin-cli -testnet stop
 
     output:
-
+```
     ubuntu@ip-172-31-17-83:~$ bitcoin-cli -testnet stop
     Bitcoin Core stopping
+```
 
 5. All background daemons have now been gracefully shut down. If issues are encountered you
     can use kill <pid> or pkill <pid>. My preference is to use kill -1 nd slowly progress to kill -9
@@ -94,25 +95,25 @@ symbolic link to the new directory location.
     bitcoind --testnet -daemon
 
     output:
-
+```
     ubuntu@ip-172-31-17-83:~$ bitcoind --testnet -daemon
     Bitcoin Core starting
-
+```
 3. Start the testnet full node instance with the command:
 
     bitcoind -regtest -daemon=1
 
     output:
-
+```
     ubuntu@ip-172-31-17-83:~$ bitcoind -regtest -daemon=1
     Bitcoin Core starting
-
+```
 4. Ensure that the service is syncing the blockchain by running:
 
    bitcoin-cli -testnet getblockchaininfo
 
    output:
-
+```
    ubuntu@ip-172-31-17-83:~$ bitcoin-cli -testnet getblockchaininfo
    {
       "chain": "test",
@@ -129,6 +130,6 @@ symbolic link to the new directory location.
       "pruned": false,
       "warnings": "Unknown new rules activated (versionbit 28)"
     }
-
+```
 Pay attention to the blocks value and make sure it matches the current bitcoing testnet
 block height located at https://blockstream.info/testnet/
