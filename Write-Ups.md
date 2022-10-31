@@ -49,6 +49,7 @@ symbolic link to the new directory location.
     ubuntu     64060  0.0  0.0   6420  1696 pts/6    S+   20:16   0:00 grep --color=auto bitcoind
     ubuntu@ip-172-31-17-83:~$ 
 ```
+
     Here we can see that pid 64019 is the process for the bitcoin test network and pid 64043 is
     the process for the bitcoin testnet fullnode. Both will need to be shutdown.
 
@@ -83,13 +84,13 @@ symbolic link to the new directory location.
     However, this command does place the new usuer automatically in their own home directory.
 
     output:
-
+```
     jon@ip-172-31-17-83:/opt/rep_mac/blockchain_data/.bitcoin$ pwd
     /opt/rep_mac/blockchain_data/.bitcoin
     jon@ip-172-31-17-83:/opt/rep_mac/blockchain_data/.bitcoin$ sudo su - ubuntu
     ubuntu@ip-172-31-17-83:~$ pwd
     /home/ubuntu
-
+```
 2. Start the testnet network daemon with the command: 
 
     bitcoind --testnet -daemon
