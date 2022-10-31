@@ -3,7 +3,6 @@ A collection of our research into reputation systems and blockchain technologies
 ## Table of Contents
 1. [Glossary](#glossary)
 2. [Overview of Reputation Systems](#overview-of-reputation-systems)
-3. [Technical Analysis](#technical-analysis)
 
 ## Glossary
 ### General Terms
