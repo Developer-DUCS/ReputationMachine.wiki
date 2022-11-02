@@ -44,6 +44,9 @@ Now smart contracts themselves are run on the EVM (Ethereum Virtual Machine) for
 Ethereum offers much more for users seeking to build a decentralized application when compared to Bitcoin. Unfortunately, these additional tools come at a cost much greater than Bitcoin (speaking in terms of transaction fees). While useful for a full-scale application, a proof of concept would not need to make full use of these tools ending with them being simply bloat on a bare-bones application. Outside of technical applications, the Ethereum blockchain has had some recent changes (PoW to PoS) that make current development on the chain undesirable. 
 </details>
 
+<details>
+<summary><font size="7">Bitcoin Testnet Startup/Shutdown Methods and Procedures</font></summary>
+
 # Bitcoin Testnet Startup/Shutdown Methods and Procedures
 Author: Jon Sigman
 Email: jsigman@drury.edu
@@ -155,3 +158,5 @@ symbolic link to the new directory location.
 ```
 Pay attention to the blocks value and make sure it matches the current bitcoing testnet
 block height located at https://blockstream.info/testnet/
+</details>
+
