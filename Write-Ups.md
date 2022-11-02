@@ -23,7 +23,7 @@ Since the goal of this project is to build a reputation system a decision was ma
 As discussed in the last section, one of the major goals of this project is to build RM in such a fashion that it is independent of the specifics of base layer block-chains. Our goal is to use the trust and immutability characteristics of the base layer as a service that can be provided to higher layered services such as RM. The use of a physical abstraction layer (PAL) , which in this case is responsible for interacting with base layer technical specifics, is a well known software engineering practice to solve this problem. The creation of a PAL to interact with the block-chain and provide these services to RM will be one of our first technical challenges. This means that the next major hurdle will be the development of the capacity to read block information from the bitcoin test network using Python 3 and the Bit library.
 
 <details>
-<summary><font size="5">Ethereum Dapp Write-Up</font></summary>
+<summary><font size="7">Ethereum Dapp Write-Up</font></summary>
 
 # Ethereum- An Applied Look
 In terms of widely used blockchain technology, Ethereum stands as the only currently available major competitor to the Bitcoin network. Here is a broad overview of the Ethereum system and the tools it offers for people who desire to build decentralized applications on their blockchain. As part of our project, our goal is to build a pluggable network that can be applied to any blockchain, hopefully the write-up can provide some interesting applications that can help when plugging into the Ethereum blockchain.
