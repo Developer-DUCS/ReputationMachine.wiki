@@ -2,3 +2,4 @@ Welcome to the ReputationMachine wiki! The goal of the project is to build a dis
 
 ![how the reputation machine works](https://i.imgur.com/8ROPwS5.jpg)
 
+![how the network operates](https://i.imgur.com/dxulAml.png)
