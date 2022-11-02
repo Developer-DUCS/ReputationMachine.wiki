@@ -6,6 +6,11 @@ A collection of our research into reputation systems and blockchain technologies
 
 ## Glossary
 ### General Terms
+* Reputable Entity (RE)- The software to control, moderate, and administer interactions in-between 3rd party reputation applications and the reputation service.
+* 3rd Party Application Subsystem- One of the major responsibilities of the RE, the 3rd part application subsystem is responsible for handling API requests and authentication from applications making service requests to the RE.
+* Reputation Network Subsystem- One of the major components of the RE, the Reputation network subsystem is responsible for the publishing and retrieval of reputation receipts to the distributed network of RE.
+* Blockchain Subsystem- The blockchain subsystem is one of the major components of the RE responsible for interacting with a blockchain and publishing/ retrieving receipt hashes from the underlying blockchain data structure.
+* User Subsystem- The User subsystem is one of the major components of RE responsible for storage and security of cryptographic keys and the storage and administration of receipts. 
 * Reputation- Information used to make a value judgement about an object or person.
 * Karma- The reputation(s) for a user.
 * Reputation System- A reputation system is a set of one or more interacting reputation
