@@ -7,6 +7,9 @@ A collection of our research into reputation systems and blockchain technologies
 4. [Flask Web Server](#flask-web-server)
 5. [Receipt Generation](#receipt-generation)
 
+<details>
+<summary><font size="7">Proof of Concept Code BTC & ETH</font></summary>
+
 ### Proof of Concept Code BTC
 
 btc-t-balance.py
@@ -338,6 +341,8 @@ else:
     #get tx hash
     print(w3.toHex(tx_hash))
 ```
+
+</details>
 
 ### ECDSA Eliptic Curve Cryptography and Base58 encoding
 
