@@ -11,6 +11,9 @@ A collection of our research into reputation systems and blockchain technologies
 * Reputation Network Subsystem- One of the major components of the RE, the Reputation network subsystem is responsible for the publishing and retrieval of reputation receipts to the distributed network of RE.
 * Blockchain Subsystem- The blockchain subsystem is one of the major components of the RE responsible for interacting with a blockchain and publishing/ retrieving receipt hashes from the underlying blockchain data structure.
 * User Subsystem- The User subsystem is one of the major components of RE responsible for storage and security of cryptographic keys and the storage and administration of receipts. 
+* 3rd Party Application Layer- This layer of the system is responsible for interacting with 3rd party applications via an API and abstracting the functions of the network appropriately for ease of use by developers.
+* Reputation Abstraction Layer- This layer of the system is responsible for the control, verification, and distribution receipts and the trust-security of the reputation service being provided.
+* Blockchain Abstraction Layer- This layer of the system is responsible for the abstraction of the underlying blockchain into usable services that can be provided to the Reputation Abstraction Layer in a 
 * Reputation- Information used to make a value judgement about an object or person.
 * Karma- The reputation(s) for a user.
 * Reputation System- A reputation system is a set of one or more interacting reputation
