@@ -10,12 +10,12 @@ A collection of our research into reputation systems and blockchain technologies
 <details>
 <summary><font size="7">Proof of Concept Code BTC & ETH</font></summary>
 
-### proof of concept code btc
+### Proof of Concept Code BTC
 
 btc-t-balance.py
 
 ```python
-!/usr/bin/python
+#!/usr/bin/python
 #File Name: btc-t-balance.py
 #Author: Jon Sigman
 #Date: September
