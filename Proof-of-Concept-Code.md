@@ -15,12 +15,19 @@ A collection of our research into reputation systems and blockchain technologies
 btc-t-balance.py
 
 ```python
+!/usr/bin/python
+#File Name: btc-t-balance.py
+#Author: Jon Sigman
+#Date: September
+#Description: This is a simple btc testnet wallet implemented in 3 python files.
+
 #
 # WARNING: The publishing of private keys is a bad security practice.
 # This is throw away demonstration code and thus we have published 
 # private keys that contain no value and will not be re-used.
 #
 #faucet used: https://coinfaucet.eu/en/btc-testnet/
+
 
 from bit import PrivateKeyTestnet
 
@@ -53,6 +60,12 @@ print("============================================")
 
 w1-w2-transaction.py
 ```python
+!/usr/bin/python
+#File Name: w1-w2-transaction.py
+#Author: Jon Sigman
+#Date: September
+#Description: This is a simple btc testnet wallet implemented in 3 python files.
+
 #
 # WARNING: The publishing of private keys is a bad security practice.
 # This is throw away demonstration code and thus we have published 
@@ -103,6 +116,12 @@ print("======================================")
 
 w2-w1-transaction.py
 ```python
+!/usr/bin/python
+#File Name: w2-w1-transaction.py
+#Author: Jon Sigman
+#Date: September
+#Description: This is a simple btc testnet wallet implemented in 3 python files.
+
 #
 # WARNING: The publishing of private keys is a bad security practice.
 # This is throw away demonstration code and thus we have published 
@@ -152,6 +171,12 @@ print("======================================")
 
 eth-t-balance.py
 ```python
+!/usr/bin/python
+#File Name: eth-t-balance.py
+#Author: Jon Sigman
+#Date: September
+#Description: This is a simple ropsten-eth testnet wallet implemented in 3 python files.
+
 #
 # WARNING: The publishing of private keys is a bad security practice.
 # This is throw away demonstration code and thus we have published 
@@ -184,6 +209,11 @@ print("wallet2 balance (ROPSTEN-ETH): " + str(w3.fromWei(w3.eth.get_balance(wall
 
 w1-w2-eth-transaction.py
 ```python
+#File Name: w1-w2-eth-transaction.py
+#Author: Jon Sigman
+#Date: September
+#Description: This is a simple ropsten-eth testnet wallet implemented in 3 python files.
+
 #
 # WARNING: The publishing of private keys is a bad security practice.
 # This is throw away demonstration code and thus we have published 
@@ -264,6 +294,11 @@ else:
 
 w2-w1-eth-transaction.py
 ```python
+#File Name: w2-w1-eth-transaction.py
+#Author: Jon Sigman
+#Date: September
+#Description: This is a simple ropsten-eth testnet wallet implemented in 3 python files.
+
 #
 # WARNING: The publishing of private keys is a bad security practice.
 # This is throw away demonstration code and thus we have published 
@@ -349,6 +384,13 @@ else:
 message-signing-poc.py
 ```python
 #!/usr/bin/python
+#File Name: w2-w1-eth-transaction.py
+#Author: Jon Sigman
+#Date: September
+#Description: This is proof of concept code to do base 58/64 encoding to
+# reduce size of a fingerprint and to do ECC key generation, and ECDSA
+# signature verification.
+
 from cryptos import *
 import crypto
 import math
