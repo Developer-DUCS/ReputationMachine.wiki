@@ -10,7 +10,7 @@ A collection of our research into reputation systems and blockchain technologies
 <details>
 <summary><font size="7">Proof of Concept Code BTC & ETH</font></summary>
 
-### Proof of Concept Code BTC
+### proof of concept code btc
 
 btc-t-balance.py
 
