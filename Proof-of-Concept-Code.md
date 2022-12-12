@@ -379,6 +379,7 @@ else:
 
 </details>
 
+<details>
 ### ECDSA Eliptic Curve Cryptography and Base58 encoding
 
 message-signing-poc.py
@@ -473,11 +474,11 @@ b64_signature = base64.b64encode(signature)
 print("base64_signature: " + str(b64_signature))
 decode = base64.b64decode(b64_signature)
 print("base64_signature decoded: " + str(decode))
-
+</details>
 ```
 
 ### Flask Web Server
-
+<details>
 Flask Server (app.py)
 
 ```python
@@ -559,9 +560,10 @@ def write():
 def read():
     with open("test.txt",'r') as fo:
         return fo.read()
+</details>
 ```
 ### Receipt Generation
-
+<details>
 receipt.py
 
 ```python
@@ -622,3 +624,4 @@ def random_claim(claim_id):
 create_receipt()
 
 ```
+</details>
