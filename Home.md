@@ -2,7 +2,7 @@
 
 ### Problem Statement:
 
-Users cannot trust every single centralized authority they interact with to behave responsibly with their data and the information that is presented to them (or perhaps hidden from them). A service may provide "trusted" information while having a direct conflict of interest or hidden agenda. How does a user know which authority to trust and which to be skeptical of? Simply put, software organized into client/server architectures does nothing to address this very real concern. Can we design a system in which users are not forced to trust the people building and operating the system to be honest? 
+Online trust is a complicated issue. As our digital footprint grows we are more reliant on others to store and use our information and use it ethically. Digital reputation systems run by a central authority manage and aggregate our information in a way that lacks transparency and is prone to abuse.
 
 ### Goal:
 
