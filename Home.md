@@ -1,4 +1,4 @@
-## Welcome to the ReputationMachine wiki! 
+## Welcome to the Reputation Machine wiki! 
 
 ### Problem Statement:
 
