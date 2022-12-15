@@ -1,4 +1,5 @@
 ## 3rd Party App Architecture
+![appArch](https://i.imgur.com/PnJHLcA.png)
 
 ## Class Diagram
 ![classDiagram](https://user-images.githubusercontent.com/60157369/198919060-5936f44f-805f-487b-a549-331ed61c6472.jpg)
