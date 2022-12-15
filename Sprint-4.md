@@ -1,6 +1,4 @@
-# Sprint 4
-
-## 3rd Party App Architechture
+## 3rd Party App Architecture
 
 ## Class Diagram
 ![classDiagram](https://user-images.githubusercontent.com/60157369/198919060-5936f44f-805f-487b-a549-331ed61c6472.jpg)
@@ -13,6 +11,7 @@
 
 ## JSON Receipt
 - Generation of random receipts
+
 
 ![randomReceipt](https://user-images.githubusercontent.com/60157369/198919145-136d28f0-b509-4d1a-9bdb-f3967be0f427.png)
 ![jsonReceipt](https://user-images.githubusercontent.com/60157369/198919160-b98cbf46-72ff-4a5e-b9f1-0128d066d879.png)
