@@ -1,6 +1,9 @@
 ## 3rd Party App Architecture
 ![appArch](https://i.imgur.com/Daul0eg.png)
 
+## Flask API
+![image](https://user-images.githubusercontent.com/60147088/216861068-bf3f0a0f-0f13-4a48-8975-123e6d0aa239.png)
+
 ## Server Startup Documentation
 ```
 -------------------------------------------------------------------------------------------------
