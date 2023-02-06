@@ -4,6 +4,9 @@
 ## Flask API
 ![image](https://user-images.githubusercontent.com/60147088/216861068-bf3f0a0f-0f13-4a48-8975-123e6d0aa239.png)
 
+## SQLite Database
+![image](https://user-images.githubusercontent.com/60147088/216861222-706aefb3-532b-4e1f-963d-107398f6165f.png)
+
 ## Server Startup Documentation
 ```
 -------------------------------------------------------------------------------------------------
